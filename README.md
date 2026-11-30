@@ -8,7 +8,7 @@
 - Registros: 1 de enero de 2015 a **31 de agosto de 2021** (fecha de corte).
 
 ## La app
-URL pública: _pendiente_
+URL pública: https://motos-medellin.vercel.app/
 
 Muestra el hallazgo, un mapa interactivo por comuna (cantidad por franja horaria o proporción con muertos), un mapa de calor de día por hora, el ranking de comunas, la consulta "Antes de salir" y las fuentes con sus límites.
 
