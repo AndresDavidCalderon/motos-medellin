@@ -1,5 +1,7 @@
 {
   "name": "motos-medellin",
   "private": true,
-  "scripts": { "local": "node local.js", "test": "node --test pruebas/datos.test.js pruebas/limites.test.js" }
+  "scripts": { "local": "node local.js", "test": "node --test pruebas/datos.test.js pruebas/limites.test.js" },
+  "main": "local.js"
+
 }
