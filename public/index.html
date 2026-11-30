@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motos en Medellín: las horas que más pesan</title>
+  <meta name="description" content="Cuándo se concentran y cuándo son más graves los incidentes viales con moto en Medellín, 2015 a 2021.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <nav aria-label="Secciones">
+    <a href="#hallazgo">Hallazgo</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#cuando">Cuándo</a>
+    <a href="#comunas">Comunas</a>
+    <a href="#antes">Antes de salir</a>
+    <a href="#fuentes">Fuentes</a>
+  </nav>
+
+  <main>
+    <p id="estado" role="status">Cargando datos…</p>
+    <button id="reintentar" type="button" hidden>Volver a cargar</button>
+
+    <div id="contenido" hidden>
+      <section id="hallazgo">
+        <h1>De madrugada hay menos incidentes en moto, pero una proporción mucho mayor deja muertos</h1>
+        <p class="entrada" id="texto-hallazgo"></p>
+        <figure>
+          <figcaption>Incidentes con muertos por cada 1.000 con víctimas, según la hora</figcaption>
+          <p class="lectura" id="lectura-horas" aria-live="polite"></p>
+          <div class="reloj" id="reloj"></div>
+          <div class="eje" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
+          <p class="leyenda"><i class="muestra noche"></i>00:00 a 04:59 <i class="muestra dia"></i>resto del día</p>
+        </figure>
+        <p id="texto-volumen"></p>
+        <p id="texto-anios"></p>
+        <details><summary>Ver la tabla por hora</summary><div class="desliza" id="tabla-horas"></div></details>
+      </section>
+
+      <section id="mapa">
+        <h2>Mapa de incidentes</h2>
+        <p>Incidentes con heridos o muertos por comuna, de 2015 a agosto de 2021. Toque una zona para ver sus cifras.</p>
+        <p id="mapa-aviso" class="nota">Cargando el mapa…</p>
+        <div id="mapa-contenido" hidden>
+          <div class="controles">
+            <label>Mostrar
+              <select id="m-medida">
+                <option value="cantidad">Cantidad de incidentes</option>
+                <option value="gravedad">Con muertos por cada 1.000</option>
+              </select>
+            </label>
+            <label>Horario <select id="m-franja"></select></label>
+            <label>Área
+              <select id="m-area">
+                <option value="urbana">Las 16 comunas</option>
+                <option value="todo">Todo el municipio</option>
+              </select>
+            </label>
+          </div>
+          <p class="lectura" id="m-lectura" aria-live="polite"></p>
+          <svg id="m-svg" role="group" aria-label="Mapa de Medellín por comunas"></svg>
+          <p class="leyenda" id="m-leyenda"></p>
+          <button type="button" id="m-detalle" hidden>Ver sus días y horas</button>
+          <p class="nota">Son conteos, no riesgo por viaje. Límites: Distrito de Medellín, Departamento Administrativo de Planeación (GeoMedellín), CC BY-SA, simplificados.</p>
+        </div>
+      </section>
+
+      <section id="cuando">
+        <h2>Cuándo se concentran</h2>
+        <p>Incidentes con heridos o muertos, sumados de 2015 a agosto de 2021. Toque una celda para ver la cifra.</p>
+        <label>Zona <select id="zona-calor"></select></label>
+        <p class="lectura" id="lectura-calor" aria-live="polite"></p>
+        <div class="calor" id="calor"></div>
+        <p class="leyenda">menos <i class="escala"></i> más <i class="muestra oculta"></i>No hay datos</p>
+        <details><summary>Ver como tabla</summary><div class="desliza" id="tabla-calor"></div></details>
+      </section>
+
+      <section id="comunas">
+        <h2>Dónde se concentran</h2>
+        <p>Incidentes con víctimas por comuna y corregimiento. Son conteos, no tasas: una comuna con más vías y más tráfico suma más casos.</p>
+        <ol class="ranking" id="ranking"></ol>
+        <p id="sin-comuna" class="nota"></p>
+      </section>
+
+      <section id="antes">
+        <h2>Antes de salir</h2>
+        <p>Elija su zona y el momento del viaje para ver qué pasó allí en esa franja.</p>
+        <form id="consulta">
+          <label>Zona <select id="c-zona"></select></label>
+          <label>Día <select id="c-dia"></select></label>
+          <label>Hora <select id="c-hora"></select></label>
+        </form>
+        <div class="respuesta" aria-live="polite">
+          <p id="r-conteo"></p>
+          <p id="r-comparacion"></p>
+          <p id="r-gravedad"></p>
+        </div>
+        <p class="nota">Esto no mide su riesgo personal: no se sabe cuántas motos circulaban en cada zona y hora.</p>
+      </section>
+
+      <section id="fuentes">
+        <h2>Fuentes y límites</h2>
+        <p>Alcaldía de Medellín, Secretaría de Movilidad, <a href="https://www.datos.gov.co/d/6v9g-zujz">Incidentes viales con motos</a> (datos.gov.co), licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Los agregados de esta página se comparten con la misma licencia.</p>
+        <p id="texto-corte"></p>
+        <p id="texto-fuente"></p>
+        <h3>Cómo se limpió</h3>
+        <p id="texto-limpieza"></p>
+        <h3>Lo que estos datos no dicen</h3>
+        <ul>
+          <li>Se cuentan incidentes, no personas. Un incidente con muertos no indica quién murió.</li>
+          <li>No hay información de cuántas motos circulaban, así que no se puede calcular el riesgo por viaje.</li>
+          <li>De madrugada hay pocos casos. Si los incidentes leves se reportan menos a esa hora, la proporción de fatales sube.</li>
+          <li>2020 tuvo restricciones por la pandemia y 2021 llega solo hasta agosto.</li>
+          <li>"No hay datos" indica que la cifra no se publica para proteger la privacidad: conteos de 1 a 4 y algunos otros que permitirían deducirlos.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+  <script src="mapa.js"></script>
+</body>
+</html>
