@@ -96,14 +96,17 @@ Todas salen de `scripts/limpiar.py` (`data/resumen.json`, `data/comunas.json`).
 ## Cómo se usó la IA
 Claude (Anthropic) perfiló el CSV, propuso las reglas de limpieza, escribió el script, la app y las pruebas, y redactó los borradores del brief, este README y el guion. El equipo eligió el tema y aprobó hacer la app sin Next.js.
 
-_El equipo completa aquí qué revisó, qué decidió y qué corrigió._
+Tras un producto inicial, se pidió un mapa interactivo con los filtros especificos para informar al motociclista.
+Tras una evalaución, el equipo pidió un mejor manejo de los datos faltantes.
 
 ## Integrantes
-1. ___
-2. ___
-3. ___
-4. ___
-5. ___
+1. Juanita Valentina Rosero Rosero
+2. Andres David Calderon Jimenez
+3. Andrea Merino Mesa
+4. Elver Noé Tunubala
+5. Santiago Jiménez 
+
+
 
 ## Video
-_pendiente_ (guion en `GUION.md`)
+[En youtube](https://youtu.be/OC1NPp7GyYk?si=xTivlJ4LqrgwFek4) (guion en `GUION.md`)
